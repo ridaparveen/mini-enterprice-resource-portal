@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Mini Enterprise Resource Portal
 
 A modern full-stack Employee Directory application built with **Next.js**, **TypeScript**, **PostgreSQL**, **Drizzle ORM**, and **Tailwind CSS**. The application provides employee management capabilities with server-side pagination, department-based filtering, caching, and activity logging.
@@ -72,6 +73,79 @@ export const activityLogs = pgTable('activity_logs', {
 })
 ### Employees Table
 
+=======
+# Employee Directory & Logs - Enterprise Resource Portal
+
+A clean, high-performance full-stack web application for managing employee directories with advanced filtering, pagination, and real-time caching capabilities.
+
+## 🚀 Features
+
+### Backend
+- **PostgreSQL Database** with two core tables:
+  - `employees`: Stores employee information (id, name, email, department, role, join_date)
+  - `activity_logs`: Tracks employee actions with timestamps
+- **REST API** (`GET /api/employees`) with:
+  - Server-side pagination (configurable page size)
+  - Department-based filtering with case-insensitive search
+  - 30-second in-memory caching for optimized performance
+  - Automatic cache invalidation based on TTL
+- **Drizzle ORM** for type-safe database operations
+- **PostgreSQL Connection** via Neon serverless database
+
+### Frontend
+- **Interactive Dashboard** built with Next.js and React
+- **Employee Table** with:
+  - Sortable columns (Name, Email, Department, Role, Join Date)
+  - Department badges with color coding
+  - Responsive design
+  - Hover effects for better UX
+- **Pagination Controls**:
+  - Next/Previous navigation
+  - Current page indicator
+  - Disabled state for boundary pages
+- **Department Filter Dropdown**:
+  - Dynamic filtering across all departments
+  - Case-insensitive search
+  - Instant filter application with cache-friendly queries
+- **Skeleton Loaders**: Professional loading placeholders while fetching data
+- **Error Fallback**: User-friendly error messages with retry functionality
+- **Responsive Layout**: Mobile, tablet, and desktop optimizations
+
+## 📋 Tech Stack
+
+- **Frontend**: Next.js 16, React, TypeScript, Tailwind CSS
+- **Backend**: Node.js with Next.js API Routes
+- **Database**: PostgreSQL (Neon)
+- **ORM**: Drizzle ORM
+- **Package Manager**: pnpm
+
+## 🏗️ Project Structure
+
+```
+├── app/
+│   ├── api/
+│   │   └── employees/
+│   │       └── route.ts          # GET /api/employees endpoint
+│   ├── page.tsx                   # Main dashboard page
+│   └── layout.tsx                 # Root layout with metadata
+├── lib/
+│   └── db/
+│       ├── index.ts               # Drizzle client configuration
+│       └── schema.ts              # Database schema definitions
+├── components/
+│   ├── employee-dashboard.tsx     # Main dashboard logic & state
+│   ├── employee-table.tsx         # Table display component
+│   ├── pagination.tsx             # Pagination controls
+│   ├── department-filter.tsx      # Department filter dropdown
+│   ├── skeleton-row.tsx           # Loading placeholders
+│   └── error-fallback.tsx         # Error UI with retry
+└── package.json                   # Dependencies and scripts
+```
+
+## 🗄️ Database Schema
+
+### employees Table
+>>>>>>> 989c76c (Initial project commit)
 ```sql
 CREATE TABLE employees (
   id SERIAL PRIMARY KEY,
@@ -83,17 +157,26 @@ CREATE TABLE employees (
 );
 ```
 
+<<<<<<< HEAD
 ### Activity Logs Table
 
 ```sql
 CREATE TABLE activity_logs (
   id SERIAL PRIMARY KEY,
   employee_id INT REFERENCES employees(id),
+=======
+### activity_logs Table
+```sql
+CREATE TABLE activity_logs (
+  id SERIAL PRIMARY KEY,
+  employee_id INTEGER NOT NULL REFERENCES employees(id) ON DELETE CASCADE,
+>>>>>>> 989c76c (Initial project commit)
   action_performed VARCHAR(255) NOT NULL,
   timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 ```
 
+<<<<<<< HEAD
 ---
 
 ## API Endpoints
@@ -132,6 +215,56 @@ GET /api/employees?page=1&limit=10&department=Engineering
 
 ### Sample Response
 
+=======
+## 🔌 Environment Variables
+
+Create a `.env.development.local` file (or configure via Vercel dashboard):
+
+```
+DATABASE_URL=your_neon_database_url
+```
+
+The application automatically connects to your Neon PostgreSQL database through this URL.
+
+## 🚀 Getting Started
+
+### Installation
+
+```bash
+# Install dependencies
+pnpm install
+
+# Start the development server
+pnpm dev
+```
+
+The application will be available at `http://localhost:3000`
+
+## 📊 API Endpoints
+
+### GET /api/employees
+
+Fetch paginated employee data with optional filtering.
+
+**Query Parameters:**
+- `page` (number, default: 1): Page number for pagination
+- `limit` (number, default: 10): Items per page (max: 100)
+- `department` (string, optional): Filter by department name (case-insensitive)
+
+**Example Requests:**
+```bash
+# Get first page with 10 employees
+GET /api/employees?page=1&limit=10
+
+# Filter by Engineering department
+GET /api/employees?page=1&limit=10&department=Engineering
+
+# Get second page
+GET /api/employees?page=2&limit=10
+```
+
+**Response Format:**
+>>>>>>> 989c76c (Initial project commit)
 ```json
 {
   "data": [
@@ -147,12 +280,18 @@ GET /api/employees?page=1&limit=10&department=Engineering
   "pagination": {
     "page": 1,
     "limit": 10,
+<<<<<<< HEAD
     "total": 50,
     "pages": 5
+=======
+    "total": 12,
+    "pages": 2
+>>>>>>> 989c76c (Initial project commit)
   }
 }
 ```
 
+<<<<<<< HEAD
 ---
 
 ## Caching Strategy
@@ -305,3 +444,96 @@ Tech Stack:
 * AWS
 * Tailwind CSS
 * Material UI
+=======
+## ⚡ Performance Optimizations
+
+### Caching Strategy
+- **In-Memory Cache**: 30-second TTL for identical queries
+- **Cache Key**: Generated from page, limit, and department parameters
+- **Automatic Invalidation**: Cache entries expire after 30 seconds
+- **Hit Detection**: Console logging for cache performance monitoring
+
+### Database Optimizations
+- **Index on department**: Enables fast filtering
+- **Connection Pooling**: Managed through pg driver
+- **Lazy Loading**: Frontend uses React hooks for efficient data fetching
+
+## 🎨 UI Components
+
+### EmployeeTable
+Displays filtered employee data in a responsive table with styling.
+
+### Pagination
+Provides navigation between pages with disabled states at boundaries.
+
+### DepartmentFilter
+Dropdown selector for filtering employees by department.
+
+### SkeletonLoaders
+Animated loading placeholders matching table layout.
+
+### ErrorFallback
+User-friendly error message with retry button.
+
+## 🧪 Testing the Application
+
+1. **View All Employees**: Default view shows first 10 employees
+2. **Department Filtering**: Select a department from dropdown to filter results
+3. **Pagination**: Use Previous/Next buttons to navigate pages
+4. **Caching**: Make identical requests to observe cache hits in console
+5. **Error Handling**: Network tab can simulate offline errors for testing fallback UI
+
+## 🔄 Data Flow
+
+1. **User** interacts with dashboard (filters, pagination)
+2. **Dashboard Component** updates state and fetches from API
+3. **API Route** checks in-memory cache first
+4. **Cache Hit**: Returns cached data instantly (< 10ms)
+5. **Cache Miss**: Queries PostgreSQL with applied filters
+6. **Drizzle ORM** constructs and executes type-safe queries
+7. **Response**: API returns paginated data with metadata
+8. **Frontend**: Updates table and pagination UI
+9. **Loader**: Shows skeleton placeholders during fetch
+10. **Error**: Displays fallback UI if request fails
+
+## 📱 Responsive Design
+
+The application is fully responsive:
+- **Mobile** (< 768px): Single-column layout, optimized touch targets
+- **Tablet** (768px - 1024px): Two-column optimizations
+- **Desktop** (> 1024px): Full table layout with optimal spacing
+
+## 🛠️ Development Notes
+
+- Uses **TypeScript** for type safety throughout
+- Leverages **React hooks** (useState, useEffect, useCallback) for state management
+- Implements **Server-Side Rendering** via Next.js for performance
+- Follows **React best practices** with component composition
+- Uses **Tailwind CSS** for responsive styling without additional CSS files
+
+
+
+## 🆘 Troubleshooting
+
+### Database Connection Issues
+- Verify `DATABASE_URL` is correctly set
+- Check Neon dashboard for connection limits
+- Ensure environment variables are loaded: `pnpm dev`
+
+### Slow API Responses
+- Check browser console for cache hits
+- Verify pagination limits (default 10 items)
+- Clear browser cache if filter results seem stale
+
+### UI Not Updating
+- Check browser console for error messages
+- Verify API is responding with `GET /api/employees` requests
+- Ensure JavaScript is enabled
+
+## 📚 Additional Resources
+
+- [Next.js Documentation](https://nextjs.org/docs)
+- [Drizzle ORM Guide](https://orm.drizzle.team)
+- [Neon PostgreSQL](https://neon.tech)
+- [Tailwind CSS](https://tailwindcss.com)
+>>>>>>> 989c76c (Initial project commit)
